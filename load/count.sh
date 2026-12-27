@@ -1,0 +1,3 @@
+# count.sh NAME SEC SIZE KBIT PROG [IDX]: load from the router, laptop counts packets (packets@level/receive rate per second); IDX only with our driver
+cd "$(dirname "$0")/.."; . bench/fw.sh; con >/dev/null || con >/dev/null; sleep 2; powershell.exe -NoProfile -ExecutionPolicy Bypass -File load/lapt2.ps1 -sec $(($2 + 25)) > load/z-$1.txt &
+echo "F=\$(ls /sys/kernel/debug/ieee80211/phy[1-9]*/rc/fixed_rate_idx 2>/dev/null); [ -n \"$6\" ] && echo $6 > \$F; sleep 4; /tmp/fw/$5 192.168.77.109 $2 $3 $4; [ -n \"$6\" ] && echo 4294967295 > \$F" | timeout $(($2 + 30)) bash router.sh; wait; echo "== $1"; tr '\r\n' '  ' < load/z-$1.txt; echo

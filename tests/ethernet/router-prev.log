@@ -1,0 +1,73 @@
+2
+started
+waited 70 s
+264.26 built-in driver is gone: 0
+264.30 ===== prev driver
+283.85 lan: 3 packets received
+283.90 --- the ways to an MTU
+283.93 live 1500 -> 2048[30790000 3774 ok] reset -> 2048[30790000 3774 ok]
+284.18 live 1500 -> 1518[20790000 3774 ok] 2048[20790000 3774 WRONG] reset -> 2048[30790000 3774 ok]
+284.48 live 1500 -> 2048[30790000 3774 ok] 1518[30790000 3774 WRONG] 1500[30710000 1566 ok] 1518[20790000 3774 ok] reset -> 1518[20790000 3774 ok]
+284.96 live 1500 -> 2048[30790000 3774 ok] 1500[30710000 1566 ok] reset -> 1500[c0710000 1566 ok]
+285.24 down 1500 -> 2048[30790000 3774 ok] reset -> 2048[30790000 3774 ok]
+286.05 down 1500 -> 1518[20790000 3774 ok] 2048[20790000 3774 WRONG] reset -> 2048[30790000 3774 ok]
+287.29 down 1500 -> 2048[30790000 3774 ok] 1518[30790000 3774 WRONG] 1500[30710000 1566 ok] 1518[20790000 3774 ok] reset -> 1518[20790000 3774 ok]
+289.23 down 1500 -> 2048[30790000 3774 ok] 1500[30710000 1566 ok] reset -> 1500[c0710000 1566 ok]
+290.52 all steps down, after a reset: 2048 -> 2048[30790000 3774 ok]
+291.18 all steps down, after a reset: 1518 2048 -> 2048[30790000 3774 ok]
+291.99 all steps down, after a reset: 2048 1518 1500 1518 -> 1518[20790000 3774 ok]
+292.95 all steps down, after a reset: 2048 1500 -> 1500[30710000 1566 ok]
+[  264.372758] mtk_soc_eth_test 10100000.ethernet: using fixed link parameters
+[  264.390700] mtk_soc_eth_test 10100000.ethernet eth0: mediatek frame engine at 0xb0100000, irq 5
+[  272.108834] 8021q: adding VLAN 0 to HW filter on device eth0
+[  285.374261] 8021q: adding VLAN 0 to HW filter on device eth0
+[  286.268622] 8021q: adding VLAN 0 to HW filter on device eth0
+[  286.707266] 8021q: adding VLAN 0 to HW filter on device eth0
+[  287.465329] 8021q: adding VLAN 0 to HW filter on device eth0
+[  287.836417] 8021q: adding VLAN 0 to HW filter on device eth0
+[  288.201838] 8021q: adding VLAN 0 to HW filter on device eth0
+[  288.605790] 8021q: adding VLAN 0 to HW filter on device eth0
+[  289.452438] 8021q: adding VLAN 0 to HW filter on device eth0
+[  289.827963] 8021q: adding VLAN 0 to HW filter on device eth0
+[  290.650879] 8021q: adding VLAN 0 to HW filter on device eth0
+[  291.324056] 8021q: adding VLAN 0 to HW filter on device eth0
+[  292.243943] 8021q: adding VLAN 0 to HW filter on device eth0
+[  293.093552] 8021q: adding VLAN 0 to HW filter on device eth0
+dbg_maps=39715 dbg_wrong=0 dbg_unknown=0 dbg_left=1024 mtu=1500 up=1
+298.29 lan: 3 packets received
+298.37 --- the buffers get smaller under load, five times
+dbg_maps=50288 dbg_wrong=0 dbg_unknown=0 dbg_left=1024 mtu=1500 up=1
+315.33 lan: 3 packets received
+315.41 --- no memory for the large buffers, then for both
+ip: SIOCSIFMTU: Out of memory
+ 1500[30710000 1566 ok]
+ip: SIOCSIFMTU: Out of memory
+dbg_maps=54410 dbg_wrong=0 dbg_unknown=0 dbg_left=0 mtu=1500 up=0
+ 1500[30710000 1566 ok]
+322.34 lan: 3 packets received
+324.76 --- with the radio
+ 2048[20790000 3774 WRONG] 1518[20790000 3774 ok]
+329.46 radio not answering: 0
+[  315.512377] TEST no memory for buffers of 3774
+[  315.518725] mtk_soc_eth_test 10100000.ethernet eth0: no buffers for a MTU of 2048
+[  315.932340] TEST no memory for buffers of 3774
+[  315.938709] mtk_soc_eth_test 10100000.ethernet eth0: no buffers for a MTU of 2048
+[  315.947977] TEST no memory for buffers of 1566
+[  316.552601] 8021q: adding VLAN 0 to HW filter on device eth0
+[  323.960251] rt2800eth wifi: radio firmware is running, 8 MB RAM
+dbg_maps=57313 dbg_wrong=0 dbg_unknown=0 dbg_left=1024 mtu=1518 up=1
+[  340.498797] mtk_soc_eth 10100000.ethernet: using fixed link parameters
+[  340.515759] mtk_soc_eth 10100000.ethernet eth0: mediatek frame engine at 0xb0100000, irq 5
+[  349.703970] 8021q: adding VLAN 0 to HW filter on device eth0
+[  360.751432] rt2800eth wifi: radio firmware is running, 8 MB RAM
+381.65 wrong: 5
+381.77 END
+ 20:11:29 up 6 min,  load average: 5.47, 3.29, 1.50
+==== dmesg
+[  381.930367] br-lan: port 2(phy3-ap0) entered blocking state
+[  381.936107] br-lan: port 2(phy3-ap0) entered disabled state
+[  381.941995] rt2800_wmac 10180000.wmac phy3-ap0: entered allmulticast mode
+[  381.949477] rt2800_wmac 10180000.wmac phy3-ap0: entered promiscuous mode
+[  383.197770] br-lan: port 2(phy3-ap0) entered blocking state
+[  385.828985] br-lan: port 2(phy3-ap0) entered learning state
+[  385.836385] br-lan: port 2(phy3-ap0) entered forwarding state

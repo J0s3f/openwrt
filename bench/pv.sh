@@ -1,0 +1,4 @@
+# pv.sh "STAGES" CHANNEL [BW]: throughput, radio buffer and CPU per build
+cd "$(dirname "$0")/.."; . bench/fw.sh
+for v in $1; do echo 'insmod /tmp/txlen.ko maxmtu=2048 2>/dev/null' | timeout 8 bash router.sh; bash bench/load_driver.sh bench/$v >/dev/null 2>&1; echo 'swconfig dev switch0 set max_length 2; pgrep tput >/dev/null || (/tmp/fw/tput >/dev/null 2>&1 </dev/null &)' | timeout 8 bash router.sh; chan own $2 ${3:-20}; timeout 8 bash router.sh < bench/nat.sh >/dev/null; con || echo "$v: client not connected"
+for t in "speed.py 192.168.77.109 8 down" "bench/forward.py 8 down" "speed.py 192.168.77.109 8 up" "bench/forward.py 8 up"; do ((sed 's/seq 10/seq 8/' bench/buffers.sh; ) | timeout 25 bash router.sh > bench/b.out 2>&1) & sleep 3; o=$(python $t); wait; echo "$v | $o | $(sed -n 5,5p bench/b.out)"; done; done

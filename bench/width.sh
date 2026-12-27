@@ -1,0 +1,4 @@
+# width.sh FW "CHANNELS" N FILE : how often does the client negotiate 40 MHz? (rates over 144.4 = 40 MHz); then throughput
+cd "$(dirname "$0")/.."; . bench/fw.sh; f=$1
+for c in $2; do chan $f $c 40; o=""; for n in $(seq $3); do netsh wlan disconnect interface=WiFi >/dev/null; sleep 2; con; ping -n 8 -w 300 -S 192.168.77.109 192.168.77.1 >/dev/null; r=$(netsh wlan show interfaces | iconv -c -t ascii | grep -oE '(MBit/s|Mbps)\) +: [0-9.]+' | awk '{print int($3)}' | sort -n | tail -1)
+d=$(python speed.py 192.168.77.109 4 down 2>/dev/null | tr -dc '0-9.'); u=$(python speed.py 192.168.77.109 3 up 2>/dev/null | tr -dc '0-9.'); r2=$(netsh wlan show interfaces | iconv -c -t ascii | grep -oE '(MBit/s|Mbps)\) +: [0-9.]+' | awk '{print int($3)}' | sort -n | tail -1); o="$o $r/$r2:$d/$u"; done; echo "$(date +%T) $f k$c$o" | tee -a $4; done

@@ -1,0 +1,106 @@
+== 4937.28 at the start
+large=1 running=1 dead=0 mtu=1518
+ok    driver: large
+ok    chip: FW_CTRL
+      size 1440: 100 % lost
+      size 1452: 100 % lost
+FAIL  sizes with losses: 2 -eq 0
+FAIL  large packets are sent: 0 -gt 0
+      from the station 0 Mbit/s, to the station 0 Mbit/s
+== 4955.85 MTU 1500
+large=0 running=1 dead=0 mtu=1500
+ok    driver: large
+ok    chip: FW_CTRL
+ok    sizes with losses
+ok    no large packets are sent
+      from the station 0 Mbit/s, to the station 0 Mbit/s
+== 4972.47 MTU 1518
+large=1 running=1 dead=0 mtu=1518
+ok    driver: large
+ok    chip: FW_CTRL
+ok    sizes with losses
+ok    large packets are sent
+      from the station 0 Mbit/s, to the station 0 Mbit/s
+== 4989.19 MTU 1500
+large=0 running=1 dead=0 mtu=1500
+ok    driver: large
+ok    chip: FW_CTRL
+ok    sizes with losses
+ok    no large packets are sent
+      from the station 0 Mbit/s, to the station 0 Mbit/s
+== 5005.77 MTU 1518
+large=1 running=1 dead=0 mtu=1518
+ok    driver: large
+ok    chip: FW_CTRL
+ok    sizes with losses
+ok    large packets are sent
+      from the station 0 Mbit/s, to the station 0 Mbit/s
+== 5022.40 10 changes in a row
+large=1 running=1 dead=0 mtu=1518
+ok    driver: large
+ok    chip: FW_CTRL
+ok    sizes with losses
+ok    large packets are sent
+      from the station 0 Mbit/s, to the station 0 Mbit/s
+== 5039.30 a change that is refused
+ip: SIOCSIFMTU: Resource busy
+ok    the MTU
+large=1 running=1 dead=0 mtu=1518
+ok    driver: large
+ok    chip: FW_CTRL
+ok    sizes with losses
+ok    large packets are sent
+== 5051.63 the link does not pass large packets
+large=0 running=1 dead=0 mtu=1518
+ok    driver: large
+ok    chip: FW_CTRL
+ok    sizes with losses
+ok    no large packets are sent
+large=1 running=1 dead=0 mtu=1518
+ok    driver: large
+ok    chip: FW_CTRL
+ok    sizes with losses
+ok    large packets are sent
+== 5079.58 the chip does not answer, so it starts again
+ok    the radio works and the station answers
+large=0 running=1 dead=0 mtu=1500
+ok    driver: large
+ok    chip: FW_CTRL
+ok    sizes with losses
+ok    no large packets are sent
+large=1 running=1 dead=0 mtu=1518
+ok    driver: large
+ok    chip: FW_CTRL
+ok    sizes with losses
+ok    large packets are sent
+== 5119.45 restart of the radio with each MTU
+ok    the radio works and the station answers
+large=0 running=1 dead=0 mtu=1500
+ok    driver: large
+ok    chip: FW_CTRL
+ok    sizes with losses
+ok    no large packets are sent
+ok    the radio works and the station answers
+large=1 running=1 dead=0 mtu=1518
+ok    driver: large
+ok    chip: FW_CTRL
+ok    sizes with losses
+ok    large packets are sent
+[ 4955.862624] rt2800eth wifi: eth0 does not pass packets of 1518 bytes, large frames need two
+[ 4989.199933] rt2800eth wifi: eth0 does not pass packets of 1518 bytes, large frames need two
+[ 5022.415292] rt2800eth wifi: eth0 does not pass packets of 1518 bytes, large frames need two
+[ 5022.482201] rt2800eth wifi: eth0 does not pass packets of 1518 bytes, large frames need two
+[ 5022.548445] rt2800eth wifi: eth0 does not pass packets of 1518 bytes, large frames need two
+[ 5022.616028] rt2800eth wifi: eth0 does not pass packets of 1518 bytes, large frames need two
+[ 5022.680368] rt2800eth wifi: eth0 does not pass packets of 1518 bytes, large frames need two
+[ 5051.643591] rt2800eth wifi: eth0 does not pass packets of 1518 bytes, large frames need two
+[ 5053.688004] rt2800eth wifi: eth0 does not pass packets of 1518 bytes, large frames need two
+[ 5066.122828] rt2800eth wifi: eth0 does not pass packets of 1518 bytes, large frames need two
+[ 5079.578835] TEST the chip does not answer
+[ 5080.996526] rt2800eth wifi: radio firmware is running, 8 MB RAM
+[ 5081.005026] rt2800eth wifi: eth0 does not pass packets of 1518 bytes, large frames need two
+[ 5081.023200] TEST stopped: submitted 605, done 605
+[ 5119.466391] rt2800eth wifi: eth0 does not pass packets of 1518 bytes, large frames need two
+[ 5120.499243] TEST stopped: submitted 638, done 638
+[ 5138.924413] TEST stopped: submitted 654, done 654
+END, 2 failures

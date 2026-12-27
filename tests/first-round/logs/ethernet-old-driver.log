@@ -1,0 +1,53 @@
+420.53 built-in driver is gone: 0
+420.58 ===== old driver
+inet 192.168.1.1
+3 packets received
+[  420.698494] mtk_soc_eth_test 10100000.ethernet: using fixed link parameters
+[  420.716435] mtk_soc_eth_test 10100000.ethernet eth0: mediatek frame engine at 0xb0100000, irq 5
+[  428.875140] 8021q: adding VLAN 0 to HW filter on device eth0
+[  440.612965] TEST unmap of 3774 bytes that were mapped with 1566
+[  442.083206] rt2800eth wifi: radio firmware is running, 8 MB RAM
+radio: 0 networks, not answering 0
+dbg_maps=4793 dbg_wrong=1024 dbg_unknown=0 dbg_left=1024 mtu=1518 up=1
+[  458.271316] TEST mtu 1518 running 1 buffers 3774 map 8007 FWD 20790000 VID 00010000 00030002 00050004 00070006 00090008 000b000a 000d000c 001f000e
+458.45 --- MTU there and back twice under load
+459.88 mtu 1500 rc=0 now 1500
+462.23 mtu 1518 rc=0 now 1518
+464.49 mtu 1500 rc=0 now 1500
+466.65 mtu 1518 rc=0 now 1518
+dbg_maps=11691 dbg_wrong=5120 dbg_unknown=0 dbg_left=1024 mtu=1518 up=1
+3 packets received
+472.92 --- the engine gets a reset
+[  472.961815] TEST mtu 1518 running 1 buffers 3774 map 8007 FWD 20790000 VID 00010000 00030002 00050004 00070006 00090008 000b000a 000d000c 001f000e
+[  472.983256] mtk_soc_eth_test 10100000.ethernet eth0: DMA did not stop, resetting frame engine
+[  473.009904] TEST mtu 1518 running 1 buffers 3774 map 8007 FWD c0710000 VID 00010000 00030002 00050004 00070006 00090008 000b000a 000d000c 000f000e
+[  477.226405] rt2800eth wifi: radio does not answer
+[  479.066643] ieee80211 phy8: rt2800eth_regbusy_read: Error - Indirect register access failed: offset=0x0000101c
+[  479.076968] ieee80211 phy8: rt2800eth_regbusy_read: Error - Indirect register access failed: offset=0x0000101c
+[  479.087334] ieee80211 phy8: rt2800eth_regbusy_read: Error - Indirect register access failed: offset=0x0000101c
+dbg_maps=13780 dbg_wrong=5120 dbg_unknown=0 dbg_left=1024 mtu=1518 up=1
+3 packets received
+radio: 2 networks, not answering 0
+495.70 unloaded, buffers not returned: 0
+[  483.066452] ieee80211 phy8: rt2800eth_regbusy_read: Error - Indirect register access failed: offset=0x0000101c
+[  483.076767] ieee80211 phy8: rt2800eth_regbusy_read: Error - Indirect register access failed: offset=0x0000101c
+[  483.087128] ieee80211 phy8: rt2800eth_regbusy_read: Error - Indirect register access failed: offset=0x0000101c
+[  485.834894] ieee80211 phy8: rt2800eth_regbusy_read: Error - Indirect register access failed: offset=0x00000500
+[  485.845245] ieee80211 phy8: rt2800eth_regbusy_read: Error - Indirect register access failed: offset=0x00000500
+[  485.855508] ieee80211 phy8: rt2800eth_regbusy_read: Error - Indirect register access failed: offset=0x00000500
+[  485.865800] ieee80211 phy8: rt2800eth_regbusy_read: Error - Indirect register access failed: offset=0x00000500
+[  485.876066] ieee80211 phy8: rt2800eth_regbusy_read: Error - Indirect register access failed: offset=0x00000500
+[  485.886366] ieee80211 phy8: rt2800eth_regbusy_read: Error - Indirect register access failed: offset=0x00000500
+[  485.896636] ieee80211 phy8: rt2800eth_regbusy_read: Error - Indirect register access failed: offset=0x00000500
+[  485.906892] ieee80211 phy8: rt2800eth_regbusy_read: Error - Indirect register access failed: offset=0x00000500
+[  485.917163] ieee80211 phy8: rt2800eth_regbusy_read: Error - Indirect register access failed: offset=0x00000500
+[  485.976442] ieee80211 phy8: rt2800eth_regbusy_read: Error - Indirect register access failed: offset=0x00000500
+[  486.003079] rt2800eth wifi: upload failed: -143
+3 packets received
+[  496.116561] mtk_soc_eth 10100000.ethernet: using fixed link parameters
+[  496.133501] mtk_soc_eth 10100000.ethernet eth0: mediatek frame engine at 0xb0100000, irq 5
+[  503.683597] 8021q: adding VLAN 0 to HW filter on device eth0
+[  514.958207] rt2800eth wifi: radio firmware is running, 8 MB RAM
+radio: 1 networks, not answering 0
+539.70 END
+ 17:24:18 up 9 min,  load average: 3.76, 3.10, 1.66

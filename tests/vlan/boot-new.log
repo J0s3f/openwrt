@@ -1,0 +1,52 @@
+	network.loopback=interface
+	network.loopback.device='lo'
+	network.loopback.proto='static'
+	network.loopback.ipaddr='127.0.0.1/8'
+	network.globals=globals
+	network.globals.dhcp_default_duid='auto'
+	network.globals.ula_prefix='auto'
+	network.@device[0]=device
+	network.@device[0].name='br-lan'
+	network.@device[0].type='bridge'
+	network.@device[0].ports='eth0.1'
+	network.@device[0].stp='1'
+	network.@device[0].priority='61440'
+	network.lan=interface
+	network.lan.device='br-lan'
+	network.lan.proto='static'
+	network.lan.ipaddr='192.168.1.1/24'
+	network.lan.ip6assign='60'
+	network.@device[1]=device
+	network.@device[1].name='eth0.2'
+	network.@device[1].macaddr=':'
+	network.wan=interface
+	network.wan.device='eth0.2'
+	network.wan.proto='dhcp'
+	network.wan6=interface
+	network.wan6.device='eth0.2'
+	network.wan6.proto='dhcpv6'
+	network.@switch[0]=switch
+	network.@switch[0].name='switch0'
+	network.@switch[0].reset='1'
+	network.@switch[0].enable_vlan='1'
+	network.@switch_vlan[0]=switch_vlan
+	network.@switch_vlan[0].device='switch0'
+	network.@switch_vlan[0].vlan='1'
+	network.@switch_vlan[0].ports='1 2 3 4 6t'
+	network.@switch_vlan[1]=switch_vlan
+	network.@switch_vlan[1].device='switch0'
+	network.@switch_vlan[1].vlan='2'
+	network.@switch_vlan[1].ports='0 6t'
+ok | the switch sections of vlantest.sh are those of config_generate
+ok | fresh configuration: VLAN added, script removed, no message
+	works: VLANs on, 31=' 6t 7 ', PVID of 7 31
+	network.@switch_vlan[2]=switch_vlan
+	network.@switch_vlan[2].device='switch0'
+	network.@switch_vlan[2].vlan='31'
+	network.@switch_vlan[2].ports='7 6t'
+ok | again: nothing changed, script removed
+ok | read-only: script stays, 2 VLANs, message: 2.4 GHz radio: cannot add VLAN 31 to the network configuration
+ok | next boot, writable: VLAN added, script removed
+note | uci alone, no space: commit returns 0, 0 of 880 bytes left in the file
+ok | another board: nothing
+exit 0

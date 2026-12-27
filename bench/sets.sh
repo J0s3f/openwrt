@@ -1,0 +1,2 @@
+# sets of registers for other scripts: transmit power and gain, normal and reduced
+IP=192.168.77.109; PA="M1314=77777777 M1318=66776677 M131c=66773355 M1320=66771155 M1324=3355"; PN="M1314=bbbbbbbb M1318=aabbaabb M131c=aabb7799 M1320=aabb5599 M1324=7799"; WA="M1344=1093107 M134c=47d00407"; WN="M1344=100020 M134c=47d01f0f"; RA="M1404=17 M1408=ff0"; RN="M1404=3 M1408=15f"

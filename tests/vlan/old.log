@@ -1,0 +1,92 @@
+| case | expected | first, second run | switch before | switch after
+--- free: add it
+ok | fresh configuration | add | add, nothing | no radio: VLANs on, 31=' ', PVID of 7 1 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31
+ok | no VLAN 31 | add | add, nothing | no radio: VLANs on, 31=' ', PVID of 7 1 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31
+ok | guest VLAN 3 | add | add, nothing | no radio: VLANs on, 31=' ', PVID of 7 1 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31
+ok | enable_vlan missing (default 1) | add | add, nothing | no radio: VLANs on, 31=' ', PVID of 7 1 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31
+ok | switch by section name | add | add, nothing | no radio: VLANs on, 31=' ', PVID of 7 1 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31
+ok | VLAN 131 and 13 | add | add, nothing | no radio: VLANs on, 31=' ', PVID of 7 1 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31
+ok | VLAN 7 and 17, PVID 7 for port 2 | add | add, nothing | no radio: VLANs on, 31=' ', PVID of 7 1 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31
+ok | enable_vlan4k 1 and VLAN 100 | add | add, nothing | no radio: VLANs on, 31=' ', PVID of 7 1 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31
+ok | lists and * in other sections | add | add, nothing | no radio: VLANs on, 31=' ', PVID of 7 1 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31
+ok | PVID 1 for port 1, 131 for port 2 | add | add, nothing | no radio: VLANs on, 31=' ', PVID of 7 1 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31
+ok | PVID 31 for port 7, no VLAN 31 | add | add, nothing | no radio: VLANs on, 31=' ', PVID of 7 31 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31
+ok | 31 without ports | add | add, nothing | no radio: VLANs on, 31=' ', PVID of 7 1 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31
+ok | 31 without device | add | add, nothing | no radio: VLANs on, 31=' ', PVID of 7 1 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31
+ok | ports 7 6t without vlan, vid 31 | add | add, nothing | no radio: VLANs on, 31=' ', PVID of 7 1 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31
+ok | half section of an earlier error | add | add, nothing | no radio: VLANs on, 31=' ', PVID of 7 1 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31
+--- already right: nothing
+ok | 31 with 7 6t | nothing | nothing, nothing | works: VLANs on, 31=' 6t 7 ', PVID of 7 31 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31
+ok | 31 with 6t 7, two spaces | nothing | nothing, nothing | works: VLANs on, 31=' 6t 7 ', PVID of 7 31 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31
+ok | 31 with 7<TAB>6t | nothing | nothing, nothing | works: VLANs on, 31=' 6t 7 ', PVID of 7 31 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31
+ok | 31 with 7<newline>6t | nothing | nothing, nothing | works: VLANs on, 31=' 6t 7 ', PVID of 7 31 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31
+ok | 31 in a named section | nothing | nothing, nothing | works: VLANs on, 31=' 6t 7 ', PVID of 7 31 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31
+ok | 31 twice, both right | nothing | nothing, nothing | works: VLANs on, 31=' 6t 7 ', PVID of 7 31 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31
+ok | 31 with option disabled 1 | nothing | nothing, nothing | works: VLANs on, 31=' 6t 7 ', PVID of 7 31 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31
+ok | 31 and PVID 31 for port 7 | nothing | nothing, nothing | works: VLANs on, 31=' 6t 7 ', PVID of 7 31 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31
+--- conflict: warning
+ok | 31 with 2 6t | warn | warn, warn | no radio: VLANs on, 31=' 2 6t ', PVID of 7 1, PVID of 2 also 31 | no radio: VLANs on, 31=' 2 6t ', PVID of 7 1, PVID of 2 also 31
+ok | 31 with 7 | warn | warn, warn | no radio: VLANs on, 31=' 7 ', PVID of 7 31 | no radio: VLANs on, 31=' 7 ', PVID of 7 31
+ok | 31 with 7t 6t | warn | warn, warn | no radio: VLANs on, 31=' 6t 7t ', PVID of 7 1 | no radio: VLANs on, 31=' 6t 7t ', PVID of 7 1
+ok | 31 with 7 6 | warn | warn, warn | no radio: VLANs on, 31=' 6 7 ', PVID of 7 31, PVID of 6 also 31 | no radio: VLANs on, 31=' 6 7 ', PVID of 7 31, PVID of 6 also 31
+ok | 31 with 7 3 6t | warn | warn, warn | no radio: VLANs on, 31=' 3 6t 7 ', PVID of 7 31, PVID of 3 also 31 | no radio: VLANs on, 31=' 3 6t 7 ', PVID of 7 31, PVID of 3 also 31
+ok | 31 with 2 6t and option disabled 1 | warn | warn, warn | no radio: VLANs on, 31=' 2 6t ', PVID of 7 1, PVID of 2 also 31 | no radio: VLANs on, 31=' 2 6t ', PVID of 7 1, PVID of 2 also 31
+ok | 31 twice, last one wrong | warn | warn, warn | no radio: VLANs on, 31=' 2 6t ', PVID of 7 31, PVID of 2 also 31 | no radio: VLANs on, 31=' 2 6t ', PVID of 7 31, PVID of 2 also 31
+WRONG | 31 twice, first one wrong | warn | nothing, nothing | works: VLANs on, 31=' 6t 7 ', PVID of 7 31, PVID of 2 also 31 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31, PVID of 2 also 31
+WRONG | 31 with * | warn | nothing, nothing | no radio: VLANs on, 31=' ', PVID of 7 1 | no radio: VLANs on, 31=' ', PVID of 7 1
+WRONG | 31 with -n 7 6t | warn | nothing, nothing | no radio: VLANs on, 31=' ', PVID of 7 1 | no radio: VLANs on, 31=' ', PVID of 7 1
+ok | 31 with 7 6t<CR> | warn | warn, warn | works: VLANs on, 31=' 6t 7 ', PVID of 7 31 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31
+WRONG | 31 with ports as list | warn | nothing, nothing | no radio: VLANs on, 31=' ', PVID of 7 1 | no radio: VLANs on, 31=' ', PVID of 7 1
+WRONG | 31 as list | warn | nothing, nothing | no radio: VLANs on, 31=' ', PVID of 7 1 | no radio: VLANs on, 31=' ', PVID of 7 1
+ok | index 4 with vid 31 | warn | warn, warn | no radio: VLANs on, 31=' ', PVID of 7 4, 7 also in 4 | no radio: VLANs on, 31=' ', PVID of 7 4, 7 also in 4
+ok | port 7 in 4 | warn | warn, warn | no radio: VLANs on, 31=' ', PVID of 7 4, 7 also in 4 | no radio: VLANs on, 31=' ', PVID of 7 4, 7 also in 4
+ok | port 7t in 4 | warn | warn, warn | no radio: VLANs on, 31=' ', PVID of 7 1, 7 also in 4 | no radio: VLANs on, 31=' ', PVID of 7 1, 7 also in 4
+WRONG | port 7 in 4, 7<TAB>6t | warn | add, nothing | no radio: VLANs on, 31=' ', PVID of 7 4, 7 also in 4 | no radio: VLANs on, 31=' 6t 7 ', PVID of 7 31, 7 also in 4
+WRONG | port 7 in 4, 07 6t | warn | add, nothing | no radio: VLANs on, 31=' ', PVID of 7 4, 7 also in 4 | no radio: VLANs on, 31=' 6t 7 ', PVID of 7 31, 7 also in 4
+WRONG | port 7 in 4, 6t 007tt | warn | add, nothing | no radio: VLANs on, 31=' ', PVID of 7 1, 7 also in 4 | no radio: VLANs on, 31=' 6t 7 ', PVID of 7 31, 7 also in 4
+ok | port 7 in 4, then 31 | warn | warn, warn | no radio: VLANs on, 31=' 6t 7 ', PVID of 7 31, 7 also in 4 | no radio: VLANs on, 31=' 6t 7 ', PVID of 7 31, 7 also in 4
+WRONG | 31, then port 7 in 4 | warn | nothing, nothing | no radio: VLANs on, 31=' 6t 7 ', PVID of 7 31, 7 also in 4 | no radio: VLANs on, 31=' 6t 7 ', PVID of 7 31, 7 also in 4
+WRONG | port 7 in 4 and 31, PVID 31 set | warn | nothing, nothing | no radio: VLANs on, 31=' 6t 7 ', PVID of 7 31, 7 also in 4 | no radio: VLANs on, 31=' 6t 7 ', PVID of 7 31, 7 also in 4
+ok | 31 right, PVID 1 for port 7 | warn | warn, warn | no radio: VLANs on, 31=' 6t 7 ', PVID of 7 1 | no radio: VLANs on, 31=' 6t 7 ', PVID of 7 1
+ok | 31 right, PVID 0x1f for port 7 | warn | warn, warn | no radio: VLANs on, 31=' 6t 7 ', PVID of 7 0 | no radio: VLANs on, 31=' 6t 7 ', PVID of 7 0
+WRONG | 31 right, PVID 1 for port 07 | warn | nothing, nothing | no radio: VLANs on, 31=' 6t 7 ', PVID of 7 1 | no radio: VLANs on, 31=' 6t 7 ', PVID of 7 1
+WRONG | PVID 2 for port 0x7 | warn | add, nothing | no radio: VLANs on, 31=' ', PVID of 7 2 | no radio: VLANs on, 31=' 6t 7 ', PVID of 7 2
+WRONG | PVID 31 for port 2 | warn | add, nothing | no radio: VLANs on, 31=' ', PVID of 7 1, PVID of 2 also 31 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31, PVID of 2 also 31
+WRONG | PVID +31 for port 2 | warn | add, nothing | no radio: VLANs on, 31=' ', PVID of 7 1, PVID of 2 also 31 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31, PVID of 2 also 31
+WRONG | 0x1f with 2 6t | warn | add, nothing | no radio: VLANs on, 31=' 2 6t ', PVID of 7 1, PVID of 2 also 31 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31, PVID of 2 also 31
+ok | 0x1f with 7 6t | warn | warn, warn | works: VLANs on, 31=' 6t 7 ', PVID of 7 31 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31
+WRONG | 037 with 2 6t | warn | add, nothing | no radio: VLANs on, 31=' 2 6t ', PVID of 7 1, PVID of 2 also 31 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31, PVID of 2 also 31
+WRONG | +31 with 2 6t | warn | add, nothing | no radio: VLANs on, 31=' 2 6t ', PVID of 7 1, PVID of 2 also 31 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31, PVID of 2 also 31
+WRONG | <space>31 with 2 6t | warn | add, nothing | no radio: VLANs on, 31=' 2 6t ', PVID of 7 1, PVID of 2 also 31 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31, PVID of 2 also 31
+WRONG | 04 with 2 6t (no conflict, but not understood) | warn | add, nothing | no radio: VLANs on, 31=' ', PVID of 7 1 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31
+ok | vlan abc | warn | warn, warn | no radio: VLANs on, 31=' ', PVID of 7 1 | no radio: VLANs on, 31=' ', PVID of 7 1
+WRONG | 31 with 7 6t for switch1 only | warn | add, nothing | no radio: VLANs on, 31=' ', PVID of 7 1 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31
+WRONG | 31 with 2 6t, other name of the switch | warn | add, nothing | no radio: VLANs on, 31=' 2 6t ', PVID of 7 1, PVID of 2 also 31 | works: VLANs on, 31=' 6t 7 ', PVID of 7 31, PVID of 2 also 31
+--- no switch or no VLANs: warning
+WRONG | no switch section | warn | add, nothing | no radio: switch not set up | no radio: switch not set up
+WRONG | no switch section, 31 right | warn | nothing, nothing | no radio: switch not set up | no radio: switch not set up
+WRONG | switch1 only | warn | add, nothing | no radio: switch not set up | no radio: switch not set up
+WRONG | switch section without name | warn | add, nothing | no radio: switch not set up | no radio: switch not set up
+WRONG | name as list | warn | add, nothing | no radio: switch not set up | no radio: switch not set up
+WRONG | empty configuration | warn | add, nothing | no radio: switch not set up | no radio: switch not set up
+WRONG | enable_vlan '0' | warn | add, nothing | no radio: VLANs off, 31=' ', PVID of 7 1 | no radio: VLANs off, 31=' 6t 7 ', PVID of 7 31
+WRONG | enable_vlan 'off' | warn | add, nothing | no radio: VLANs off, 31=' ', PVID of 7 1 | no radio: VLANs off, 31=' 6t 7 ', PVID of 7 31
+WRONG | enable_vlan 'false' | warn | add, nothing | no radio: VLANs off, 31=' ', PVID of 7 1 | no radio: VLANs off, 31=' 6t 7 ', PVID of 7 31
+WRONG | enable_vlan 'no' | warn | add, nothing | no radio: VLANs off, 31=' ', PVID of 7 1 | no radio: VLANs off, 31=' 6t 7 ', PVID of 7 31
+WRONG | enable_vlan 'on' | warn | add, nothing | no radio: VLANs off, 31=' ', PVID of 7 1 | no radio: VLANs off, 31=' 6t 7 ', PVID of 7 31
+WRONG | enable_vlan 'true' | warn | add, nothing | no radio: VLANs off, 31=' ', PVID of 7 1 | no radio: VLANs off, 31=' 6t 7 ', PVID of 7 31
+WRONG | enable_vlan ' 0' | warn | add, nothing | no radio: VLANs off, 31=' ', PVID of 7 1 | no radio: VLANs off, 31=' 6t 7 ', PVID of 7 31
+WRONG | enable_vlan '0x1' | warn | add, nothing | no radio: VLANs off, 31=' ', PVID of 7 1 | no radio: VLANs off, 31=' 6t 7 ', PVID of 7 31
+WRONG | enable_vlan 0, 31 right | warn | nothing, nothing | no radio: VLANs off, 31=' 6t 7 ', PVID of 7 31 | no radio: VLANs off, 31=' 6t 7 ', PVID of 7 31
+WRONG | switch0 twice, 0 and 1 | warn | add, nothing | no radio: VLANs off, 31=' ', PVID of 7 1 | no radio: VLANs off, 31=' 6t 7 ', PVID of 7 31
+--- errors: message, exit 1, no half section
+ok | uci add fails | error | error, error | no radio: VLANs on, 31=' ', PVID of 7 1 | no radio: VLANs on, 31=' ', PVID of 7 1
+ok | uci set fails | error | error, error | no radio: VLANs on, 31=' ', PVID of 7 1 | no radio: VLANs on, 31=' ', PVID of 7 1
+ok | uci commit fails | error | error, error | no radio: VLANs on, 31=' ', PVID of 7 1 | no radio: VLANs on, 31=' ', PVID of 7 1
+ok | unreadable configuration | error | error, error | unreadable | unreadable
+ok | damaged after the switch sections | error | error, error | unreadable | unreadable
+WRONG | damaged, 31 right | error | nothing, nothing | unreadable | unreadable
+ok | no configuration | error | error, error | unreadable | unreadable
+83 cases, 38 wrong
+live configuration not changed
+exit 1

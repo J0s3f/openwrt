@@ -1,0 +1,284 @@
+OUT_DIR/sim-new
+OUT_DIR/sim-old
+=== new firmware
+    42: unknown after 2.5 ms
+ok   row1: R1 table, row 1: 42 without a result, the radio gets empty
+    sent 19: result 17, unknown 2, left out 0; FIFO overflows 2
+    firmware: STAFULL 1 STALOST 2 STALATE 0 NOMATCH 0 OLD 0 PAUSE 1 PAUSEMAX 2.0 ms PROOF 0
+    block acks: 0, 0 not stored; 0 results without a frame that fits
+ok   row2-single: R1 table, row 2: the last results did not fit into the FIFO; single frames
+    "20": unknown, "21": unknown
+    sent 20: result 17, unknown 3, left out 0; FIFO overflows 1
+    firmware: STAFULL 1 STALOST 1 STALATE 0 NOMATCH 0 OLD 0 PAUSE 1 PAUSEMAX 2.2 ms PROOF 0
+    block acks: 3, 0 not stored; 0 results without a frame that fits
+ok   row2-full: R1 table, row 2: the result of 20 did not fit into the FIFO; aggregates
+    30: no result after 1007.7 ms, 31 to 34: their own results, ring 1 always busy
+    sent 36758: result 36757, unknown 1, left out 0; FIFO overflows 0
+    firmware: STAFULL 0 STALOST 1 STALATE 0 NOMATCH 0 OLD 1 PAUSE 1 PAUSEMAX 7.4 ms PROOF 89
+    block acks: 3108, 0 not stored; 0 results without a frame that fits
+ok   row34-single: R1 table, rows 3 and 4: ring 1 always busy; single frames
+    30: no result after 1006.9 ms, 31 to 34: their own results, ring 1 always busy
+    sent 36746: result 36745, unknown 1, left out 0; FIFO overflows 0
+    firmware: STAFULL 0 STALOST 1 STALATE 0 NOMATCH 0 OLD 1 PAUSE 1 PAUSEMAX 6.6 ms PROOF 89
+    block acks: 3111, 0 not stored; 0 results without a frame that fits
+ok   row34-agg: R1 table, rows 3 and 4: ring 1 always busy; aggregates
+    sent 6000: result 419, unknown 5581, left out 0; FIFO overflows 1834
+    firmware: STAFULL 181 STALOST 1834 STALATE 0 NOMATCH 0 OLD 0 PAUSE 10 PAUSEMAX 4.0 ms PROOF 0
+    block acks: 374, 0 not stored; 0 results without a frame that fits
+    doubt 22 times, up to 21.50 ms; 74.0% of the time on the air
+ok   burst: consecutive frames for one station, 32 in each aggregate
+    sent 5690: result 4658, unknown 1032, left out 0; FIFO overflows 90
+    firmware: STAFULL 30 STALOST 90 STALATE 0 NOMATCH 0 OLD 0 PAUSE 20 PAUSEMAX 11.2 ms PROOF 10
+    block acks: 474, 0 not stored; 0 results without a frame that fits
+    doubt 20 times, up to 21.03 ms; all 25 frames told after 14.75 ms at most
+ok   other: the same in ring 0 with ring 1 always busy (30 frames)
+    sent 5820: result 4582, unknown 1238, left out 0; FIFO overflows 90
+    firmware: STAFULL 43 STALOST 90 STALATE 0 NOMATCH 0 OLD 0 PAUSE 20 PAUSEMAX 12.4 ms PROOF 10
+    block acks: 476, 0 not stored; 0 results without a frame that fits
+    doubt 20 times, up to 24.92 ms; all 25 frames told after 19.45 ms at most
+ok   other-full: the same with 126 frames of 1500 bytes in ring 1
+    sent 11278: result 9988, unknown 1290, left out 0; FIFO overflows 222
+    firmware: STAFULL 20 STALOST 222 STALATE 0 NOMATCH 0 OLD 0 PAUSE 20 PAUSEMAX 13.4 ms PROOF 24
+    block acks: 977, 0 not stored; 0 results without a frame that fits
+    doubt 20 times, up to 13.41 ms
+ok   stall: overflow because the main loop waits 5 ms for a register
+    3 results vanished: 733 at a wrong frame, for 104 ms at most
+    at the end 31 lost frames were told as sent, 32 sent frames as lost
+    sent 6000: result 5997, unknown 3, left out 0; FIFO overflows 0
+    firmware: STAFULL 0 STALOST 3 STALATE 0 NOMATCH 0 OLD 0 PAUSE 0 PAUSEMAX 0.0 ms PROOF 12
+    block acks: 254, 0 not stored; 0 results without a frame that fits
+ok   single-loss: limit: single results vanish without a full FIFO
+    sent 23656: result 23656, unknown 0, left out 0; FIFO overflows 0
+    firmware: STAFULL 0 STALOST 0 STALATE 0 NOMATCH 0 OLD 0 PAUSE 0 PAUSEMAX 0.0 ms PROOF 86
+    block acks: 3531, 0 not stored; 0 results without a frame that fits
+ok   normal: all rings under load without a loss: no doubt, no pause
+     100 bytes, 1 rings: 71580 frames, 99.91% of the time on the air
+     100 bytes, 4 rings: 71480 frames, 99.92% of the time on the air
+    1500 bytes, 1 rings: 6608 frames, 99.91% of the time on the air
+    1500 bytes, 4 rings: 6612 frames, 100.02% of the time on the air
+    sent 165306: result 165306, unknown 0, left out 0; FIFO overflows 0
+    firmware: STAFULL 0 STALOST 0 STALATE 0 NOMATCH 0 OLD 0 PAUSE 0 PAUSEMAX 0.0 ms PROOF 178
+    block acks: 13855, 0 not stored; 0 results without a frame that fits
+ok   cost: throughput without a loss
+    sent 6320: result 580, unknown 5740, left out 0; FIFO overflows 0
+    firmware: STAFULL 354 STALOST 0 STALATE 0 NOMATCH 0 OLD 0 PAUSE 32 PAUSEMAX 15.7 ms PROOF 0
+    block acks: 415, 0 not stored; 0 results without a frame that fits
+    100.1% of the time on the air, 9% of the results are kept
+ok   just-full: 16 results at once all the time, no loss
+    1 rings: 312 results at a wrong frame in 84 ms, 1 unknown
+    4 rings: 11 results at a wrong frame in 16 ms, 1 unknown
+    sent 16037: result 16035, unknown 2, left out 0; FIFO overflows 0
+    firmware: STAFULL 0 STALOST 2 STALATE 0 NOMATCH 0 OLD 1 PAUSE 1 PAUSEMAX 26.5 ms PROOF 73
+    block acks: 1350, 0 not stored; 0 results without a frame that fits
+    at the end 0 lost frames were told as sent, 0 sent frames as lost
+ok   limit: limit: a result of an aggregate vanishes without a full FIFO, rings always busy
+    sent 4800: result 4800, unknown 0, left out 0; FIFO overflows 0
+    firmware: STAFULL 0 STALOST 0 STALATE 0 NOMATCH 0 OLD 0 PAUSE 0 PAUSEMAX 0.0 ms PROOF 0
+    block acks: 400, 0 not stored; 0 results without a frame that fits
+ok   order: broadcast frames that an aggregate passes over
+    sent 32776: result 32776, unknown 0, left out 0; FIFO overflows 0
+    firmware: STAFULL 0 STALOST 0 STALATE 0 NOMATCH 0 OLD 0 PAUSE 0 PAUSEMAX 0.0 ms PROOF 153
+    block acks: 7693, 0 not stored; 0 results without a frame that fits
+ok   streams: 5 stations, 2 TIDs and broadcast frames in each ring, no loss
+    0 results at another frame; 5 of 27650 frames failed, 5 told as failed; at the end 0 lost frames were told as sent, 0 sent frames as lost
+    sent 27650: result 27650, unknown 0, left out 0; FIFO overflows 0
+    firmware: STAFULL 0 STALOST 0 STALATE 0 NOMATCH 0 OLD 0 PAUSE 0 PAUSEMAX 0.0 ms PROOF 151
+    block acks: 2693, 0 not stored; 0 results without a frame that fits
+ok   retry: frames of an aggregate are sent again, their results come late
+    0 results at another frame; 1430 of 15413 frames failed, 1430 told as failed; at the end 0 lost frames were told as sent, 0 sent frames as lost
+    sent 15413: result 15413, unknown 0, left out 0; FIFO overflows 0
+    firmware: STAFULL 0 STALOST 0 STALATE 0 NOMATCH 0 OLD 0 PAUSE 0 PAUSEMAX 0.0 ms PROOF 129
+    block acks: 2772, 0 not stored; 0 results without a frame that fits
+ok   retry-bad: the same on a bad link
+    163 results at another frame; 328 of 12971 frames failed, 161 told as failed; at the end 0 lost frames were told as sent, 0 sent frames as lost
+    sent 12971: result 7470, unknown 5501, left out 0; FIFO overflows 133
+    firmware: STAFULL 45 STALOST 133 STALATE 0 NOMATCH 0 OLD 0 PAUSE 34 PAUSEMAX 53.0 ms PROOF 43
+    block acks: 1994, 0 not stored; 0 results without a frame that fits
+ok   retry-stall: the same with overflows and a main loop that stands still
+    1750 results at another frame; 173 of 22044 frames failed, 173 told as failed; at the end 26 lost frames were told as sent, 26 sent frames as lost
+    sent 22044: result 22044, unknown 0, left out 0; FIFO overflows 0
+    firmware: STAFULL 0 STALOST 0 STALATE 0 NOMATCH 0 OLD 0 PAUSE 0 PAUSEMAX 0.0 ms PROOF 144
+    block acks: 2784, 147 not stored; 1175 results without a frame that fits
+ok   ack-loss: limit: the same, and 5 % of the block acks are not stored
+    1.0 Mbit/s, ring 1 always full: 13 results lost, then 4 of 4 frames have their result, 0 timeouts, longest pause 372 ms
+    sent 1144: result 1090, unknown 54, left out 0; FIFO overflows 13
+    firmware: STAFULL 1 STALOST 13 STALATE 0 NOMATCH 0 OLD 0 PAUSE 1 PAUSEMAX 372.0 ms PROOF 28
+    block acks: 0, 0 not stored; 0 results without a frame that fits
+ok   slow1: lost results while a ring is always full, 1 Mbit/s
+    2.0 Mbit/s, ring 1 always full: 24 results lost, then 4 of 4 frames have their result, 0 timeouts, longest pause 181 ms
+    sent 2120: result 2066, unknown 54, left out 0; FIFO overflows 24
+    firmware: STAFULL 1 STALOST 24 STALATE 0 NOMATCH 0 OLD 0 PAUSE 1 PAUSEMAX 180.5 ms PROOF 43
+    block acks: 0, 0 not stored; 0 results without a frame that fits
+ok   slow2: the same with 2 Mbit/s
+    5.5 Mbit/s, ring 1 always full: 24 results lost, then 4 of 4 frames have their result, 0 timeouts, longest pause 59 ms
+    sent 5415: result 5361, unknown 54, left out 0; FIFO overflows 29
+    firmware: STAFULL 1 STALOST 29 STALATE 0 NOMATCH 0 OLD 0 PAUSE 1 PAUSEMAX 58.6 ms PROOF 72
+    block acks: 0, 0 not stored; 0 results without a frame that fits
+ok   slow5: the same with 5.5 Mbit/s
+    sent 100: result 56, unknown 0, left out 0; FIFO overflows 4
+    firmware: STAFULL 1 STALOST 0 STALATE 0 NOMATCH 0 OLD 0 PAUSE 1 PAUSEMAX 0.0 ms PROOF 0
+    block acks: 6, 0 not stored; 0 results without a frame that fits
+ok   stop: radio off and on during a pause
+    101 frames/s on the air, without the pauses it would be 2857
+    sent 849: result 56, unknown 749, left out 0; FIFO overflows 6
+    firmware: STAFULL 2 STALOST 0 STALATE 0 NOMATCH 0 OLD 0 PAUSE 2 PAUSEMAX 708.9 ms PROOF 0
+    block acks: 88, 0 not stored; 0 results without a frame that fits
+    44 frames still have no result
+ok   stuck: the packet counter never gets to 0
+    sent 722: result 494, unknown 228, left out 0; FIFO overflows 8
+    firmware: STAFULL 4 STALOST 8 STALATE 0 NOMATCH 0 OLD 0 PAUSE 2 PAUSEMAX 704.9 ms PROOF 3
+    block acks: 66, 0 not stored; 0 results without a frame that fits
+    doubt 2 times, up to 970.88 ms
+ok   dead-air: nothing can be sent for 0.3 and 0.9 s during a pause
+    sent 580: result 524, unknown 56, left out 0; FIFO overflows 4
+    firmware: STAFULL 1 STALOST 4 STALATE 0 NOMATCH 0 OLD 0 PAUSE 1 PAUSEMAX 317.9 ms PROOF 1
+    block acks: 46, 0 not stored; 0 results without a frame that fits
+    the host knew of a beacon after 0.00 ms at most
+ok   full-rings: 140 frames for each ring and beacons during a pause
+ok   bar: a BAR that waits for the end of a pause
+ok   parts: R3: frames in two parts
+ok   parts-wrap: R3: the same with the wrap of seq at each place
+ok   short-old: R3: compressed frames twice and too late
+    sent 1371: result 1371, unknown 0, left out 0; FIFO overflows 0
+    firmware: STAFULL 0 STALOST 0 STALATE 0 NOMATCH 0 OLD 0 PAUSE 0 PAUSEMAX 0.0 ms PROOF 4
+    block acks: 130, 0 not stored; 0 results without a frame that fits
+ok   ctrl: R5: FW_LARGE changes under load
+0 failed
+random, good link: 500 of 500 runs ended
+    frames 771451: result 374484, unknown 396967, left out 0; FIFO overflows 53741 in 472 runs, pauses 1598
+    longest doubt 98.84 ms, longest delay of a beacon 4.4 ms
+    2136 results at another frame that had the same end, in 216 runs
+    WRONG: nothing 
+random, link loses, moves and doubles packets: 500 of 500 runs ended
+    frames 798578: result 393414, unknown 378540, left out 26624; FIFO overflows 55310 in 473 runs, pauses 1554
+    longest doubt 87.04 ms, longest delay of a beacon 4.68 ms
+    2129 results at another frame that had the same end, in 213 runs
+    WRONG: nothing 
+=== old firmware
+    42: unknown after 2.5 ms
+ok   row1: R1 table, row 1: 42 without a result, the radio gets empty
+    sent 19: result 17, unknown 2, left out 0; FIFO overflows 2
+    firmware: STAFULL 1 STALOST 2 STALATE 0 NOMATCH 0 OLD 0 PAUSE 1 PAUSEMAX 2.0 ms PROOF 0
+ok   row2-single: R1 table, row 2: the last results did not fit into the FIFO; single frames
+    "20": unknown, "21": unknown
+    sent 20: result 17, unknown 3, left out 0; FIFO overflows 1
+    firmware: STAFULL 1 STALOST 1 STALATE 0 NOMATCH 0 OLD 0 PAUSE 1 PAUSEMAX 2.2 ms PROOF 0
+ok   row2-full: R1 table, row 2: the result of 20 did not fit into the FIFO; aggregates
+    30: no result after 1006.9 ms, 31 to 34: their own results, ring 1 always busy
+    sent 36686: result 36685, unknown 1, left out 0; FIFO overflows 0
+    firmware: STAFULL 0 STALOST 1 STALATE 0 NOMATCH 0 OLD 1 PAUSE 1 PAUSEMAX 6.6 ms PROOF 89
+ok   row34-single: R1 table, rows 3 and 4: ring 1 always busy; single frames
+    30: no result after 1008.6 ms, 31 to 34: their own results, ring 1 always busy
+    sent 36722: result 36721, unknown 1, left out 0; FIFO overflows 0
+    firmware: STAFULL 0 STALOST 1 STALATE 0 NOMATCH 0 OLD 1 PAUSE 1 PAUSEMAX 8.3 ms PROOF 89
+ok   row34-agg: R1 table, rows 3 and 4: ring 1 always busy; aggregates
+    sent 6000: result 164, unknown 5836, left out 0; FIFO overflows 760
+    firmware: STAFULL 327 STALOST 760 STALATE 0 NOMATCH 0 OLD 0 PAUSE 8 PAUSEMAX 4.0 ms PROOF 1
+    doubt 9 times, up to 22.32 ms; 86.1% of the time on the air
+ok   burst: consecutive frames for one station, 32 in each aggregate
+    sent 5690: result 4658, unknown 1032, left out 0; FIFO overflows 90
+    firmware: STAFULL 30 STALOST 90 STALATE 0 NOMATCH 0 OLD 0 PAUSE 20 PAUSEMAX 11.2 ms PROOF 10
+    doubt 20 times, up to 21.03 ms; all 25 frames told after 14.84 ms at most
+ok   other: the same in ring 0 with ring 1 always busy (30 frames)
+    sent 5866: result 4580, unknown 1286, left out 0; FIFO overflows 90
+    firmware: STAFULL 46 STALOST 90 STALATE 0 NOMATCH 0 OLD 0 PAUSE 20 PAUSEMAX 12.4 ms PROOF 10
+    doubt 20 times, up to 24.93 ms; all 25 frames told after 19.53 ms at most
+ok   other-full: the same with 126 frames of 1500 bytes in ring 1
+    sent 11352: result 10050, unknown 1302, left out 0; FIFO overflows 244
+    firmware: STAFULL 20 STALOST 244 STALATE 0 NOMATCH 0 OLD 0 PAUSE 20 PAUSEMAX 12.7 ms PROOF 23
+    doubt 20 times, up to 12.72 ms
+ok   stall: overflow because the main loop waits 5 ms for a register
+    3 results vanished: 656 at a wrong frame, for 99 ms at most
+    at the end 29 lost frames were told as sent, 29 sent frames as lost
+    sent 6000: result 5997, unknown 3, left out 0; FIFO overflows 0
+    firmware: STAFULL 0 STALOST 3 STALATE 0 NOMATCH 0 OLD 0 PAUSE 0 PAUSEMAX 0.0 ms PROOF 12
+ok   single-loss: limit: single results vanish without a full FIFO
+    sent 24155: result 24155, unknown 0, left out 0; FIFO overflows 0
+    firmware: STAFULL 0 STALOST 0 STALATE 0 NOMATCH 0 OLD 0 PAUSE 0 PAUSEMAX 0.0 ms PROOF 91
+ok   normal: all rings under load without a loss: no doubt, no pause
+     100 bytes, 1 rings: 70764 frames, 99.92% of the time on the air
+     100 bytes, 4 rings: 70680 frames, 99.92% of the time on the air
+    1500 bytes, 1 rings: 6608 frames, 100.00% of the time on the air
+    1500 bytes, 4 rings: 6604 frames, 100.00% of the time on the air
+    sent 163610: result 163610, unknown 0, left out 0; FIFO overflows 0
+    firmware: STAFULL 0 STALOST 0 STALATE 0 NOMATCH 0 OLD 0 PAUSE 0 PAUSEMAX 0.0 ms PROOF 174
+ok   cost: throughput without a loss
+    sent 6291: result 582, unknown 5709, left out 0; FIFO overflows 0
+    firmware: STAFULL 352 STALOST 0 STALATE 0 NOMATCH 0 OLD 0 PAUSE 31 PAUSEMAX 15.5 ms PROOF 0
+    99.9% of the time on the air, 9% of the results are kept
+ok   just-full: 16 results at once all the time, no loss
+    1 rings: 327 results at a wrong frame in 84 ms, 1 unknown
+    4 rings: 93 results at a wrong frame in 64 ms, 1 unknown
+    sent 16025: result 16023, unknown 2, left out 0; FIFO overflows 0
+    firmware: STAFULL 0 STALOST 2 STALATE 0 NOMATCH 0 OLD 1 PAUSE 1 PAUSEMAX 20.6 ms PROOF 73
+    at the end 16 lost frames were told as sent, 16 sent frames as lost
+FAIL limit: limit: a result of an aggregate vanishes without a full FIFO, rings always busy
+    sent 4800: result 4800, unknown 0, left out 0; FIFO overflows 0
+    firmware: STAFULL 0 STALOST 0 STALATE 0 NOMATCH 0 OLD 0 PAUSE 0 PAUSEMAX 0.0 ms PROOF 0
+ok   order: broadcast frames that an aggregate passes over
+    sent 32056: result 32056, unknown 0, left out 0; FIFO overflows 0
+    firmware: STAFULL 0 STALOST 0 STALATE 0 NOMATCH 0 OLD 0 PAUSE 0 PAUSEMAX 0.0 ms PROOF 149
+ok   streams: 5 stations, 2 TIDs and broadcast frames in each ring, no loss
+    13442 results at another frame; 1 of 27909 frames failed, 1 told as failed; at the end 1 lost frames were told as sent, 1 sent frames as lost
+    sent 27909: result 27909, unknown 0, left out 0; FIFO overflows 0
+    firmware: STAFULL 0 STALOST 0 STALATE 0 NOMATCH 0 OLD 0 PAUSE 0 PAUSEMAX 0.0 ms PROOF 151
+FAIL retry: frames of an aggregate are sent again, their results come late
+    14294 results at another frame; 1453 of 15291 frames failed, 1453 told as failed; at the end 1270 lost frames were told as sent, 1270 sent frames as lost
+    sent 15291: result 15291, unknown 0, left out 0; FIFO overflows 0
+    firmware: STAFULL 0 STALOST 0 STALATE 0 NOMATCH 0 OLD 0 PAUSE 0 PAUSEMAX 0.0 ms PROOF 127
+FAIL retry-bad: the same on a bad link
+    9356 results at another frame; 332 of 13738 frames failed, 224 told as failed; at the end 245 lost frames were told as sent, 214 sent frames as lost
+    sent 13738: result 10290, unknown 3448, left out 0; FIFO overflows 82
+    firmware: STAFULL 31 STALOST 82 STALATE 0 NOMATCH 0 OLD 0 PAUSE 25 PAUSEMAX 52.4 ms PROOF 76
+FAIL retry-stall: the same with overflows and a main loop that stands still
+    19159 results at another frame; 175 of 22092 frames failed, 175 told as failed; at the end 174 lost frames were told as sent, 174 sent frames as lost
+    sent 22092: result 22092, unknown 0, left out 0; FIFO overflows 0
+    firmware: STAFULL 0 STALOST 0 STALATE 0 NOMATCH 0 OLD 0 PAUSE 0 PAUSEMAX 0.0 ms PROOF 143
+ok   ack-loss: limit: the same, and 5 % of the block acks are not stored
+    1.0 Mbit/s, ring 1 always full: 13 results lost, then 4 of 4 frames have their result, 0 timeouts, longest pause 372 ms
+    sent 1144: result 1090, unknown 54, left out 0; FIFO overflows 13
+    firmware: STAFULL 1 STALOST 13 STALATE 0 NOMATCH 0 OLD 0 PAUSE 1 PAUSEMAX 372.0 ms PROOF 28
+ok   slow1: lost results while a ring is always full, 1 Mbit/s
+    2.0 Mbit/s, ring 1 always full: 24 results lost, then 4 of 4 frames have their result, 0 timeouts, longest pause 181 ms
+    sent 2120: result 2066, unknown 54, left out 0; FIFO overflows 24
+    firmware: STAFULL 1 STALOST 24 STALATE 0 NOMATCH 0 OLD 0 PAUSE 1 PAUSEMAX 180.5 ms PROOF 43
+ok   slow2: the same with 2 Mbit/s
+    5.5 Mbit/s, ring 1 always full: 24 results lost, then 4 of 4 frames have their result, 0 timeouts, longest pause 59 ms
+    sent 5415: result 5361, unknown 54, left out 0; FIFO overflows 29
+    firmware: STAFULL 1 STALOST 29 STALATE 0 NOMATCH 0 OLD 0 PAUSE 1 PAUSEMAX 58.6 ms PROOF 72
+ok   slow5: the same with 5.5 Mbit/s
+    sent 100: result 56, unknown 0, left out 0; FIFO overflows 4
+    firmware: STAFULL 1 STALOST 0 STALATE 0 NOMATCH 0 OLD 0 PAUSE 1 PAUSEMAX 0.0 ms PROOF 0
+ok   stop: radio off and on during a pause
+    3189 frames/s on the air, without the pauses it would be 2857
+    sent 26029: result 56, unknown 25967, left out 0; FIFO overflows 6
+    firmware: STAFULL 2 STALOST 0 STALATE 0 NOMATCH 0 OLD 0 PAUSE 2 PAUSEMAX 708.9 ms PROOF 0
+    6 frames still have no result
+ok   stuck: the packet counter never gets to 0
+    WRONG check: hw_overflow > before (line 448) [6845.811 ms]
+    sent 722: result 495, unknown 227, left out 0; FIFO overflows 4
+    firmware: STAFULL 4 STALOST 4 STALATE 0 NOMATCH 0 OLD 0 PAUSE 2 PAUSEMAX 704.9 ms PROOF 3
+    doubt 2 times, up to 960.05 ms
+FAIL dead-air: nothing can be sent for 0.3 and 0.9 s during a pause
+    sent 580: result 524, unknown 56, left out 0; FIFO overflows 4
+    firmware: STAFULL 1 STALOST 4 STALATE 0 NOMATCH 0 OLD 0 PAUSE 1 PAUSEMAX 317.9 ms PROOF 1
+    the host knew of a beacon after 0.00 ms at most
+ok   full-rings: 140 frames for each ring and beacons during a pause
+ok   bar: a BAR that waits for the end of a pause
+ok   parts: R3: frames in two parts
+ok   parts-wrap: R3: the same with the wrap of seq at each place
+ok   short-old: R3: compressed frames twice and too late
+    sent 1371: result 1371, unknown 0, left out 0; FIFO overflows 0
+    firmware: STAFULL 0 STALOST 0 STALATE 0 NOMATCH 0 OLD 0 PAUSE 0 PAUSEMAX 0.0 ms PROOF 4
+ok   ctrl: R5: FW_LARGE changes under load
+5 failed
+random, good link: 500 of 500 runs ended
+    frames 816020: result 445214, unknown 370806, left out 0; FIFO overflows 45064 in 450 runs, pauses 1425
+    longest doubt 77.7 ms, longest delay of a beacon 4.66 ms
+    156570 results at another frame in 360 runs
+    WRONG: outcome 18254 in 355 runs (seeds 4 2 10 15 1 6 5 9)
+random, link loses, moves and doubles packets: 500 of 500 runs ended
+    frames 832414: result 426834, unknown 378765, left out 26815; FIFO overflows 50579 in 456 runs, pauses 1444
+    longest doubt 81.87 ms, longest delay of a beacon 4.19 ms
+    146888 results at another frame in 359 runs
+    WRONG: outcome 20950 in 353 runs (seeds 8 2 14 12 3 4 5 13)

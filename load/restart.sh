@@ -1,0 +1,5 @@
+# restart.sh: reboot, test network (uncommitted), tools
+cd "$(dirname "$0")/.."; . bench/fw.sh; echo '(sleep 1; reboot) >/dev/null 2>&1 </dev/null & echo rebooting' | timeout 15 bash router.sh; sleep 115; ok
+echo 'uptime; iw dev | grep ssid; swconfig dev switch0 vlan 31 show | tail -1; dmesg | grep "radio firmware"; md5sum /etc/config/wireless /etc/config/network /etc/config/dhcp /etc/config/firewall | cut -c1-8 | tr "\n" " "' | timeout 15 bash router.sh
+timeout 60 bash router.sh < bench/testnet.sh >/dev/null 2>&1; sleep 20; ok; echo 'uci set wireless.radio1.legacy_rates=1; wifi reload radio1 >/dev/null 2>&1; sleep 10; iw dev | grep ssid; /etc/init.d/dnsmasq restart 2>/dev/null; /etc/init.d/firewall reload 2>/dev/null' | timeout 60 bash router.sh
+tar -C bin --mode=755 -cf - . | timeout 30 ssh -T $SSHO root@192.168.1.1 'mkdir -p /tmp/fw; tar -C /tmp/fw -xf -'; timeout 20 ssh -T $SSHO root@192.168.1.1 'cat > /tmp/fwstat.ko' < bin/fwstat.ko; echo '(/tmp/fw/tput >/dev/null 2>&1 </dev/null &)' | timeout 10 bash router.sh; con; echo "laptop $I"

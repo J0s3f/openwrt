@@ -1,0 +1,11 @@
+# four_variants.sh "CHANNELS" FILE N "VALUES" [BW] : own firmware, variants o=as in the driver, T=TXOP 1 ms, R=RTS, TR=both, in fast turns; download, upload, delay
+cd "$(dirname "$0")/.."; . bench/fw.sh; export ATLEAST=6; KA=$1; D=$2; N=$3; W=$4; B=${5:-40}
+m() { timeout 25 python -P $* 2>/dev/null | tr -dc '0-9.'; }
+w() { timeout 12 python -P bench/delay.py 2 2>/dev/null | grep -oE 'median [0-9.]+' | grep -oE '[0-9.]+' | tr '\n' ' '; }
+s_() { case $1 in *R*) r=1;; *) r=0;; esac; case $1 in *T*) t=32;; *) t=0;; esac
+echo "M=/proc/inicmeas; [ $r = 1 ] && { touch /tmp/rtsan; printf 'while [ -e /tmp/rtsan ]; do echo w 1018136c 01754004 > /proc/inicmeas; cat /proc/inicmeas >/dev/null; echo w 10181370 03f54084 > /proc/inicmeas; cat /proc/inicmeas >/dev/null; sleep 1; done\\n' > /tmp/rtsloop; ps w | grep -q '[r]tsloop' || (sh /tmp/rtsloop >/dev/null 2>&1 </dev/null &); } || { rm -f /tmp/rtsan; sleep 1; echo w 1018136c 01744004 > \$M; cat \$M >/dev/null; echo w 10181370 03f44084 > \$M; cat \$M >/dev/null; }; sleep 1
+echo 'r 10181300 1' > \$M; read a < \$M; printf 'w 10181300 %x\n' \$(((a & ~255) | $t)) > \$M; cat \$M >/dev/null; echo 'r 10180220 1' > \$M; read b < \$M; printf 'w 10180220 %x\n' \$(((b & ~65535) | $t)) > \$M; cat \$M >/dev/null
+echo 'r 10181300 1' > \$M; read a < \$M; echo 'r 10181370 1' > \$M; read b < \$M; printf '%x/%x/' \$((a&255)) \$b; echo 'w 1018101c b4200' > \$M; cat \$M >/dev/null; echo 'r 1018101c 1' > \$M; read a < \$M; printf '%x\n' \$((a&255))" | timeout 10 bash router.sh | tr -d '\n'; }
+bel() { echo "echo 'r 10181138 1' > /proc/inicmeas; cat /proc/inicmeas; sleep 1; echo 'r 10181138 1' > /proc/inicmeas; cat /proc/inicmeas" | timeout 8 bash router.sh | tail -1 | awk '{printf "%.0f",$1/10000}'; }
+for c in $KA; do chan own $c $B; echo 'pgrep udpt >/dev/null || (/tmp/fw/udpt >/dev/null 2>&1 </dev/null &); pgrep tput >/dev/null || (/tmp/fw/tput >/dev/null 2>&1 </dev/null &)' | timeout 8 bash router.sh; con || con; sleep 12; is_fw own || continue
+R=$W; for n in $(seq $N); do for v in $R; do r=$(s_ $v); set -- $(w); a=$1; z=$2; q=$(bel); d=$(m speed.py 192.168.77.109 6 down); u=$(m speed.py 192.168.77.109 4 up); echo "$(date +%T) $v chan $c down ${d:--} up ${u:--} wait ${a:--} back ${z:--} second $q% now $r" >> $D; done; R="${R#* } ${R%% *}"; done; done; echo END >> $D

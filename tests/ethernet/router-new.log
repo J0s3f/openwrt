@@ -1,0 +1,80 @@
+2
+started
+waited 77 s
+570.73 built-in driver is gone: 0
+570.77 ===== new driver
+590.33 lan: 3 packets received
+590.42 --- the ways to an MTU
+590.51 live 1500 -> 2048[30790000 3774 ok] reset -> 2048[30790000 3774 ok]
+591.40 live 1500 -> 1518[20790000 3774 ok] 2048[30790000 3774 ok] reset -> 2048[30790000 3774 ok]
+592.00 live 1500 -> 2048[30790000 3774 ok] 1518[20790000 3774 ok] 1500[20710000 1566 ok] 1518[20790000 3774 ok] reset -> 1518[20790000 3774 ok]
+592.80 live 1500 -> 2048[30790000 3774 ok] 1500[30710000 1566 ok] reset -> 1500[c0710000 1566 ok]
+593.36 down 1500 -> 2048[30790000 3774 ok] reset -> 2048[30790000 3774 ok]
+594.47 down 1500 -> 1518[20790000 3774 ok] 2048[30790000 3774 ok] reset -> 2048[30790000 3774 ok]
+596.06 down 1500 -> 2048[30790000 3774 ok] 1518[20790000 3774 ok] 1500[20710000 1566 ok] 1518[20790000 3774 ok] reset -> 1518[20790000 3774 ok]
+598.51 down 1500 -> 2048[30790000 3774 ok] 1500[30710000 1566 ok] reset -> 1500[c0710000 1566 ok]
+600.25 all steps down, after a reset: 2048 -> 2048[30790000 3774 ok]
+601.00 all steps down, after a reset: 1518 2048 -> 2048[30790000 3774 ok]
+601.85 all steps down, after a reset: 2048 1518 1500 1518 -> 1518[20790000 3774 ok]
+602.88 all steps down, after a reset: 2048 1500 -> 1500[30710000 1566 ok]
+[  570.877402] mtk_soc_eth_test 10100000.ethernet: using fixed link parameters
+[  570.895355] mtk_soc_eth_test 10100000.ethernet eth0: mediatek frame engine at 0xb0100000, irq 5
+[  579.624800] 8021q: adding VLAN 0 to HW filter on device eth0
+[  593.591117] 8021q: adding VLAN 0 to HW filter on device eth0
+[  594.795794] 8021q: adding VLAN 0 to HW filter on device eth0
+[  595.261264] 8021q: adding VLAN 0 to HW filter on device eth0
+[  596.340485] 8021q: adding VLAN 0 to HW filter on device eth0
+[  596.723119] 8021q: adding VLAN 0 to HW filter on device eth0
+[  597.161645] 8021q: adding VLAN 0 to HW filter on device eth0
+[  597.571790] 8021q: adding VLAN 0 to HW filter on device eth0
+[  598.780357] 8021q: adding VLAN 0 to HW filter on device eth0
+[  599.261063] 8021q: adding VLAN 0 to HW filter on device eth0
+[  600.370368] 8021q: adding VLAN 0 to HW filter on device eth0
+[  601.211770] 8021q: adding VLAN 0 to HW filter on device eth0
+[  602.250241] 8021q: adding VLAN 0 to HW filter on device eth0
+[  603.369888] 8021q: adding VLAN 0 to HW filter on device eth0
+dbg_maps=39785 dbg_wrong=0 dbg_unknown=0 dbg_left=1024 mtu=1500 up=1
+608.88 lan: 3 packets received
+608.92 --- the buffers get smaller under load, five times
+dbg_maps=50648 dbg_wrong=0 dbg_unknown=0 dbg_left=1024 mtu=1500 up=1
+625.89 lan: 3 packets received
+625.94 --- no memory for the large buffers, then for both
+ip: SIOCSIFMTU: Out of memory
+ 1500[30710000 1566 ok]
+ip: SIOCSIFMTU: Out of memory
+dbg_maps=54774 dbg_wrong=0 dbg_unknown=0 dbg_left=0 mtu=1500 up=0
+ 1500[30710000 1566 ok]
+631.37 lan: 3 packets received
+631.42 --- the work of a TX timeout comes after the device was closed
+631.74 buffers of the closed device: 0 (0)
+632.00 up again rc=0
+636.33 lan: 3 packets received
+638.89 --- with the radio
+ 2048[30790000 3774 ok] 1518[20790000 3774 ok]
+643.67 radio not answering: 0
+[  626.029805] TEST no memory for buffers of 3774
+[  626.036126] mtk_soc_eth_test 10100000.ethernet eth0: no buffers for a MTU of 2048
+[  626.222850] TEST no memory for buffers of 3774
+[  626.229155] mtk_soc_eth_test 10100000.ethernet eth0: no buffers for a MTU of 2048
+[  626.238444] TEST no memory for buffers of 1566
+[  626.676476] 8021q: adding VLAN 0 to HW filter on device eth0
+[  631.890018] 8021q: adding VLAN 0 to HW filter on device eth0
+[  638.043434] rt2800eth wifi: radio firmware is running, 8 MB RAM
+dbg_maps=58054 dbg_wrong=0 dbg_unknown=0 dbg_left=1024 mtu=1518 up=1
+[  652.737283] mtk_soc_eth 10100000.ethernet: using fixed link parameters
+[  652.754301] mtk_soc_eth 10100000.ethernet eth0: mediatek frame engine at 0xb0100000, irq 5
+[  660.970356] 8021q: adding VLAN 0 to HW filter on device eth0
+[  671.547903] rt2800eth wifi: radio firmware is running, 8 MB RAM
+692.40 wrong: 0
+692.45 END
+ 20:51:12 up 11 min,  load average: 4.02, 3.56, 2.07
+==== dmesg
+[  694.963350] br-lan: port 2(phy10-ap0) entered learning state
+[  694.982648] br-lan: port 2(phy10-ap0) entered forwarding state
+[  695.485079] br-lan: port 3(phy13-ap0) entered blocking state
+[  695.490992] br-lan: port 3(phy13-ap0) entered disabled state
+[  695.496887] rt2800eth wifi phy13-ap0: entered allmulticast mode
+[  695.503445] rt2800eth wifi phy13-ap0: entered promiscuous mode
+[  696.773677] br-lan: port 3(phy13-ap0) entered blocking state
+[  698.975972] br-lan: port 3(phy13-ap0) entered learning state
+[  698.990369] br-lan: port 3(phy13-ap0) entered forwarding state

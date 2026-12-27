@@ -1,0 +1,9 @@
+/bin/
+/builds/
+/known_hosts
+/vendor/rt3352-inic.bin
+*.ko
+*.o
+*.log.tmp
+__pycache__/
+.pio/

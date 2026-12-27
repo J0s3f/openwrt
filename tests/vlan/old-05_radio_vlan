@@ -1,0 +1,86 @@
+#
+# Boards with a RT3352 behind the switch need a VLAN for this radio. Add it to
+# new configurations and to those of versions without 2.4 GHz support.
+#
+
+. /lib/functions.sh
+
+# ralink,vlan-id in the device tree. This is the last one that the switch driver
+# takes without enable_vlan4k, so that it is hardly ever in use already.
+RADIO_VLAN=31
+RADIO_PORT=7
+CPU_PORT=6
+
+radio_ports=	# of the VLAN with this number
+pvid=		# of the port of the radio
+
+log() {
+	echo "2.4 GHz radio: $*" > /dev/kmsg
+}
+
+# as swconfig applies them: a later section replaces the ports of an earlier
+# one, but a port keeps the first VLAN it is in as PVID
+check_vlan() {
+	local device vlan ports
+
+	config_get device "$1" device
+	config_get vlan "$1" vlan
+	config_get ports "$1" ports
+	[ "$device" = switch0 ] && [ -n "$vlan" ] && [ -n "$ports" ] || return 0
+
+	[ "$vlan" = "$RADIO_VLAN" ] && radio_ports="$(echo $ports)"
+	case " $ports " in
+	*" $RADIO_PORT "*|*" ${RADIO_PORT}t "*) pvid="${pvid:-$vlan}" ;;
+	esac
+}
+
+check_port() {
+	local device port
+
+	config_get device "$1" device
+	config_get port "$1" port
+	[ "$device" = switch0 ] && [ "$port" = "$RADIO_PORT" ] || return 0
+	config_get pvid "$1" pvid "$pvid"
+}
+
+add_vlan() {
+	local section
+
+	section="$(uci -q add network switch_vlan)" &&
+	uci -q set "network.$section.device=switch0" &&
+	uci -q set "network.$section.vlan=$RADIO_VLAN" &&
+	uci -q set "network.$section.ports=$RADIO_PORT ${CPU_PORT}t" &&
+	uci -q commit network && return 0
+
+	[ -z "$section" ] || uci -q delete "network.$section"
+	return 1
+}
+
+case "$(board_name)" in
+asus,rt-n65u)
+	# after an error this script stays, and the next boot tries again
+	config_load network || {
+		log "cannot read the network configuration"
+		exit 1
+	}
+	config_foreach check_vlan switch_vlan
+	config_foreach check_port switch_port
+
+	case "$radio_ports:${pvid:-$RADIO_VLAN}" in
+	":$RADIO_VLAN")
+		add_vlan || {
+			log "cannot add VLAN $RADIO_VLAN to the network configuration"
+			exit 1
+		}
+		;;
+	"$RADIO_PORT ${CPU_PORT}t:$RADIO_VLAN"|"${CPU_PORT}t $RADIO_PORT:$RADIO_VLAN")
+		;;
+	*)
+		# do not change it, and do not connect another network with the radio
+		log "it needs VLAN $RADIO_VLAN of switch0 with the ports '$RADIO_PORT ${CPU_PORT}t' and nothing else, as PVID of port $RADIO_PORT. Please correct the network configuration."
+		;;
+	esac
+	;;
+esac
+
+exit 0

@@ -1,0 +1,238 @@
+== 4206.39 skip: later frames overtake every 50th packet
+submitted=10739 done=10739 left=0 offset=0 held=214 sent=214 old=0 spoiled=0 held_valid=0 valid=10524 unknown=215 living=214 copy=214 nomem=0 ops=0 large=0 
+large=1 running=1 dead=0 mtu=1518
+ok    no packet of the link was changed
+ok    no frame left in the queues
+ok    nothing saved that was not put back
+ok    no result for a packet that is still held
+ok    all frames came back
+ok    packets were held
+ok    frames were copied
+== 4216.54 the same without memory for every 3rd copy
+submitted=10724 done=10724 left=0 offset=0 held=214 sent=214 old=0 spoiled=0 held_valid=0 valid=10510 unknown=214 living=214 copy=143 nomem=71 ops=0 large=0 
+large=1 running=1 dead=0 mtu=1518
+ok    no packet of the link was changed
+ok    no frame left in the queues
+ok    nothing saved that was not put back
+ok    no result for a packet that is still held
+ok    all frames came back
+ok    copies failed
+== 4226.66 timeout: all packets are held for 4 s, frames are given up after 2 s
+submitted=328 done=328 left=0 offset=0 held=324 sent=324 old=0 spoiled=0 held_valid=0 valid=4 unknown=324 living=324 copy=324 nomem=0 ops=0 large=0 
+large=1 running=1 dead=0 mtu=1518
+ok    no packet of the link was changed
+ok    no frame left in the queues
+ok    nothing saved that was not put back
+ok    no result for a packet that is still held
+ok    all frames came back
+ok    frames were copied
+ok    the radio works and the station answers
+== 4235.84 wifi down with held packets, 3 times
+submitted=3991 done=3991 left=0 offset=0 held=693 sent=693 old=260 spoiled=0 held_valid=0 valid=3298 unknown=693 living=693 copy=693 nomem=0 ops=0 large=0 
+large=1 running=0 dead=0 mtu=1518
+ok    no packet of the link was changed
+ok    no frame left in the queues
+ok    nothing saved that was not put back
+ok    no result for a packet that is still held
+ok    all frames came back
+ok    frames were copied
+ok    the radio works and the station answers
+== 4304.05 the radio starts again 5 times, the held packets are sent after it
+submitted=25169 done=25169 left=0 offset=0 held=5020 sent=5020 old=1943 spoiled=0 held_valid=0 valid=19631 unknown=5538 living=5030 copy=5030 nomem=0 ops=0 large=0 
+large=1 running=1 dead=0 mtu=1518
+ok    no packet of the link was changed
+ok    no frame left in the queues
+ok    nothing saved that was not put back
+ok    no result for a packet that is still held
+ok    all frames came back
+ok    old packets were sent
+ok    the radio works and the station answers
+== 4332.57 chip reset 3 times
+submitted=20519 done=20519 left=0 offset=0 held=2878 sent=2878 old=10 spoiled=0 held_valid=0 valid=11159 unknown=9360 living=2877 copy=2158 nomem=719 ops=0 large=3 
+large=1 running=1 dead=0 mtu=1518
+ok    no packet of the link was changed
+ok    no frame left in the queues
+ok    nothing saved that was not put back
+ok    no result for a packet that is still held
+ok    all frames came back
+ok    frames were copied
+ok    the radio works and the station answers
+== 4368.79 the link is busy for every 5th request
+submitted=17887 done=17887 left=0 offset=0 held=0 sent=0 old=0 spoiled=0 held_valid=0 valid=17887 unknown=0 living=0 copy=0 nomem=0 ops=300 large=0 
+large=1 running=1 dead=0 mtu=1518
+ok    no packet of the link was changed
+ok    no frame left in the queues
+ok    nothing saved that was not put back
+ok    no result for a packet that is still held
+ok    all frames came back
+ok    requests met a busy link
+ok    the radio works and the station answers
+[ 4240.147524] TEST stopped: submitted 3975, done 3975
+[ 4256.581476] TEST stopped: submitted 3982, done 3982
+[ 4278.431880] TEST stopped: submitted 3991, done 3991
+[ 4308.240827] TEST stopped: submitted 3411, done 3411
+[ 4312.210721] TEST stopped: submitted 6629, done 6629
+[ 4316.260783] TEST stopped: submitted 10524, done 10524
+[ 4320.312694] TEST stopped: submitted 16374, done 16374
+[ 4324.361249] TEST stopped: submitted 22694, done 22694
+[ 4342.070513] ieee80211 phy26: rt2800eth_regbusy_read: Error - Indirect register access failed: offset=0x0000101c
+[ 4342.080956] ieee80211 phy26: rt2800eth_regbusy_read: Error - Indirect register access failed: offset=0x0000101c
+[ 4342.091530] ieee80211 phy26: rt2800eth_regbusy_read: Error - Indirect register access failed: offset=0x0000101c
+[ 4343.994243] rt2800eth wifi: radio firmware is running, 8 MB RAM
+[ 4344.211429] TEST stopped: submitted 19927, done 19927
+[ 4350.004893] rt2800eth wifi: radio firmware is running, 8 MB RAM
+[ 4350.022138] TEST stopped: submitted 20273, done 20273
+[ 4358.003892] rt2800eth wifi: radio firmware is running, 8 MB RAM
+[ 4358.019971] TEST stopped: submitted 20279, done 20279
+== 4381.03 at the start
+large=1 running=1 dead=0 mtu=1518
+ok    driver: large
+ok    chip: FW_CTRL
+ok    sizes with losses
+ok    large packets are sent
+      from the station 0 Mbit/s, to the station 0 Mbit/s
+== 4397.61 MTU 1500
+large=0 running=1 dead=0 mtu=1500
+ok    driver: large
+ok    chip: FW_CTRL
+ok    sizes with losses
+ok    no large packets are sent
+      from the station 0 Mbit/s, to the station 0 Mbit/s
+== 4414.20 MTU 1518
+large=1 running=1 dead=0 mtu=1518
+ok    driver: large
+ok    chip: FW_CTRL
+ok    sizes with losses
+ok    large packets are sent
+      from the station 0 Mbit/s, to the station 0 Mbit/s
+== 4430.82 MTU 1500
+large=0 running=1 dead=0 mtu=1500
+ok    driver: large
+ok    chip: FW_CTRL
+ok    sizes with losses
+ok    no large packets are sent
+      from the station 0 Mbit/s, to the station 0 Mbit/s
+== 4447.41 MTU 1518
+large=1 running=1 dead=0 mtu=1518
+ok    driver: large
+ok    chip: FW_CTRL
+ok    sizes with losses
+ok    large packets are sent
+      from the station 0 Mbit/s, to the station 0 Mbit/s
+== 4464.00 10 changes in a row
+large=1 running=1 dead=0 mtu=1518
+ok    driver: large
+ok    chip: FW_CTRL
+ok    sizes with losses
+ok    large packets are sent
+      from the station 0 Mbit/s, to the station 0 Mbit/s
+== 4480.90 a change that is refused
+ip: SIOCSIFMTU: Resource busy
+ok    the MTU
+large=1 running=1 dead=0 mtu=1518
+ok    driver: large
+ok    chip: FW_CTRL
+ok    sizes with losses
+ok    large packets are sent
+== 4493.33 the link does not pass large packets
+large=0 running=1 dead=0 mtu=1518
+ok    driver: large
+ok    chip: FW_CTRL
+ok    sizes with losses
+ok    no large packets are sent
+large=0 running=1 dead=0 mtu=1518
+FAIL  driver: large: 0 -eq 1
+FAIL  chip: FW_CTRL: 1 -eq 3
+ok    sizes with losses
+FAIL  large packets are sent: 0 -gt 0
+== 4521.22 the chip does not answer, so it starts again
+ok    the radio works and the station answers
+large=0 running=1 dead=0 mtu=1500
+ok    driver: large
+ok    chip: FW_CTRL
+ok    sizes with losses
+ok    no large packets are sent
+large=0 running=1 dead=0 mtu=1518
+FAIL  driver: large: 0 -eq 1
+FAIL  chip: FW_CTRL: 1 -eq 3
+ok    sizes with losses
+FAIL  large packets are sent: 0 -gt 0
+== 4560.99 restart of the radio with each MTU
+ok    the radio works and the station answers
+large=0 running=1 dead=0 mtu=1500
+ok    driver: large
+ok    chip: FW_CTRL
+ok    sizes with losses
+ok    no large packets are sent
+ok    the radio works and the station answers
+large=1 running=1 dead=0 mtu=1518
+ok    driver: large
+ok    chip: FW_CTRL
+ok    sizes with losses
+ok    large packets are sent
+[ 4397.623683] rt2800eth wifi: eth0 does not pass packets of 1518 bytes, large frames need two
+[ 4430.834883] rt2800eth wifi: eth0 does not pass packets of 1518 bytes, large frames need two
+[ 4464.020025] rt2800eth wifi: eth0 does not pass packets of 1518 bytes, large frames need two
+[ 4464.092102] rt2800eth wifi: eth0 does not pass packets of 1518 bytes, large frames need two
+[ 4464.161176] rt2800eth wifi: eth0 does not pass packets of 1518 bytes, large frames need two
+[ 4464.229219] rt2800eth wifi: eth0 does not pass packets of 1518 bytes, large frames need two
+[ 4464.296350] rt2800eth wifi: eth0 does not pass packets of 1518 bytes, large frames need two
+[ 4493.344001] rt2800eth wifi: eth0 does not pass packets of 1518 bytes, large frames need two
+[ 4495.399580] rt2800eth wifi: eth0 does not pass packets of 1518 bytes, large frames need two
+[ 4507.746361] rt2800eth wifi: eth0 does not pass packets of 1518 bytes, large frames need two
+[ 4508.794826] rt2800eth wifi: eth0 does not pass packets of 1518 bytes, large frames need two
+[ 4521.223385] TEST the chip does not answer
+[ 4522.641632] rt2800eth wifi: radio firmware is running, 8 MB RAM
+[ 4522.647822] rt2800eth wifi: eth0 does not pass packets of 1518 bytes, large frames need two
+[ 4522.664485] TEST stopped: submitted 185, done 185
+[ 4548.627084] rt2800eth wifi: eth0 does not pass packets of 1518 bytes, large frames need two
+[ 4561.001920] rt2800eth wifi: eth0 does not pass packets of 1518 bytes, large frames need two
+[ 4562.058475] TEST stopped: submitted 226, done 226
+[ 4580.451420] TEST stopped: submitted 244, done 244
+== 4598.90 another MTU while the link is down
+ok    the radio works and the station answers
+large=0 running=1 dead=0 mtu=1500
+ok    driver: large
+ok    chip: FW_CTRL
+ok    sizes with losses
+ok    no large packets are sent
+ok    the radio works and the station answers
+large=1 running=1 dead=0 mtu=1518
+ok    driver: large
+ok    chip: FW_CTRL
+ok    sizes with losses
+ok    large packets are sent
+== 4648.09 wifi down, another MTU, wifi up
+ok    driver: large
+ok    the radio works and the station answers
+large=0 running=1 dead=0 mtu=1500
+ok    driver: large
+ok    chip: FW_CTRL
+ok    sizes with losses
+ok    no large packets are sent
+large=1 running=1 dead=0 mtu=1518
+ok    driver: large
+ok    chip: FW_CTRL
+ok    sizes with losses
+ok    large packets are sent
+== 4707.21 unload with held packets
+ok    unloaded
+[ 4599.040904] rt2800eth wifi: eth0 does not pass packets of 1518 bytes, large frames need two
+[ 4650.257057] rt2800eth wifi: eth0 does not pass packets of 1518 bytes, large frames need two
+[ 4650.455307] TEST stopped: submitted 47, done 47
+[ 4709.517239] TEST stopped: submitted 4220, done 4220
+      MTU after the unload: 1500, 1500 if nobody has changed it before the driver came
+ok    the radio works and the station answers
+[ 4711.670495] rt2800eth wifi: radio firmware is running, 8 MB RAM
+[ 4711.681087] ieee80211 phy27: rt2x00_set_rt: Info - RT chipset 3352, rev 0200 detected
+[ 4711.689855] ieee80211 phy27: rt2x00_set_rf: Info - RF chipset 000c detected
+== 4738.97 no firmware file
+[ 4740.115928] rt2800eth wifi: cannot load the firmware file rt3352-radio-1.bin (-12), is it installed?
+ok    messages: cannot load the firmware file rt3352-radio-1.bin
+ok    with the right file it runs without a reload
+== 4773.76 a firmware with protocol version 2
+[ 4775.248559] rt2800eth wifi: the firmware has protocol version 2, this driver needs 1
+ok    messages: the firmware has protocol version 2, this driver needs 1
+ok    with the right file it runs without a reload
+ok    the radio works and the station answers
+END, 6 failures

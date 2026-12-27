@@ -1,0 +1,6 @@
+# abba.sh BW "CHANNELS" FILE [ORDER] : blocks own/vendor/vendor/own, per channel 1x down 5 s, 2x up 4 s, forwarded 4 s in each direction
+cd "$(dirname "$0")/.."; export ATLEAST=6; : "${NEWDRV:=bench/fin7}"; export NEWDRV; . bench/fw.sh; B=$1; Z=${START:-}; b=0
+s() { timeout 20 python -P speed.py 192.168.77.109 $1 $2 2>/dev/null | tr -dc '0-9.'; }; g() { timeout 20 python -P bench/forward.py $1 $2 2>/dev/null | tr -dc '0-9.'; }; w() { timeout 15 python -P bench/delay.py 2 2>/dev/null | grep -oE 'there median [0-9.]+' | tr -dc '0-9.'; }
+for f in ${4:-own vendor vendor own}; do b=$((b+1)); [ $f = "$Z" ] || { $f $B >/dev/null 2>&1; Z=$f; }
+for c in $2; do for v in 1 2; do chan $f $c $B; echo 'swconfig dev switch0 set max_length 2; pgrep udpt >/dev/null || (/tmp/fw/udpt >/dev/null 2>&1 </dev/null &); pgrep tput >/dev/null || (/tmp/fw/tput >/dev/null 2>&1 </dev/null &)' | timeout 8 bash router.sh; con || con; sleep 6; is_fw $f && break; done; timeout 10 bash router.sh < bench/nat.sh >/dev/null
+a=$(w); u1=$(s 4 up); d=$(s 5 down); u2=$(s 4 up); fd=$(g 4 down); fu=$(g 4 up); echo "$(date +%T) $f $c $B block $b wait ${a:--} down ${d:-0} up ${u1:-0} ${u2:-0} fwd ${fd:-0} ${fu:-0} after $(w)" | tee -a $3; done; done
